@@ -1,24 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
+import {useState, useEffect } from 'react';
 import './App.css';
+import { Calendar } from './components/Calendar';
 
 function App() {
+   const [currentDate, setCurrentDate] = useState(new Date());
+    useEffect(() => {
+    const timer = setInterval(() => setCurrentDate(new Date()), 1000 * 60);
+    return () => clearInterval(timer);
+  }, []);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: 20 }}>
+     <div className="App-header">
+      <Calendar date={new Date(2022, 9, 3)} /> 
+      </div>
+     <div className="App-header">
+      <Calendar date={new Date(2020, 2, 23)} /> 
+    </div>
+        <div className="App-header">
+    <Calendar date={currentDate} />
+    </div>
     </div>
   );
 }
